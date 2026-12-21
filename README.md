@@ -162,6 +162,7 @@ open-llm-agent-assurance-cases/
 ├── README.md
 ├── CONTRIBUTING.md
 ├── LICENSE
+├── LICENSE-DOCS.md
 ├── 01_Framework/
 │   ├── Assurance_Concepts.md
 │   ├── GSN_Guidelines.md
@@ -296,7 +297,22 @@ Replace `OWNER` with the GitHub account or organisation hosting the repository.
 
 ## Licence
 
-Licensing information will be added after the project maintainers select and publish the applicable licence files. Please do not assume contributions are covered by a licence until the relevant licence is present in the repository.
+This project uses a **dual licensing** arrangement. Source code and documentation are licensed separately.
+
+| File | Licence | Applies to |
+|---|---|---|
+| [`LICENSE`](LICENSE) | Apache License, Version 2.0 | Source code, scripts, tooling, schemas, and other software in this repository. |
+| [`LICENSE-DOCS.md`](LICENSE-DOCS.md) | Creative Commons Attribution 4.0 International (CC BY 4.0) | Documentation, research notes, assurance case descriptions, diagrams, and other non-code project content, unless a file states otherwise. |
+
+`LICENSE` contains the full text of the Apache License, Version 2.0. It covers the source code, scripts, and other software in this repository.
+
+`LICENSE-DOCS.md` contains the full legal code of the Creative Commons Attribution 4.0 International licence. It covers documentation, research notes, assurance case descriptions, diagrams, and other non-code project content, unless an individual file states otherwise. Official links: [CC BY 4.0 licence deed](https://creativecommons.org/licenses/by/4.0/) and [CC BY 4.0 full legal code](https://creativecommons.org/licenses/by/4.0/legalcode).
+
+Where a single file mixes code and documentation, the code portions are covered by the Apache License, Version 2.0, and the separable documentation portions are covered by CC BY 4.0.
+
+Third-party material retains its own licence and is **not relicensed** by this repository. Contributions that include third-party material must identify the source and its original licence, and must only include material that the original licence permits.
+
+Contributors should read the licensing section of [`CONTRIBUTING.md`](CONTRIBUTING.md) before submitting material.
 
 ## Join the Project
 
