@@ -1,3 +1,160 @@
+# OpenLLMAssurance
+
+An open library of structured, evidence-based assurance cases for LLM-based agents.
+
+[![Status](https://img.shields.io/badge/Status-Initial%20Development-orange)]()
+[![Contributions](https://img.shields.io/badge/Contributions-Welcome-brightgreen.svg)]()
+
+## About the Project
+
+OpenLLMAssurance is an open, community-driven library for collecting, structuring, reviewing, and sharing assurance cases for large language model (LLM)-based agents.
+
+LLM-based agents increasingly plan tasks, use external tools, interact with data and services, maintain memory, and make decisions with varying levels of autonomy. Their behaviour is often dynamic and difficult to predict. Benchmark scores and task-level evaluations provide useful measurements, but they do not, on their own, establish why an agent should be trusted in a particular operational context.
+
+This project brings together structured assurance arguments and supporting evidence. It aims to help researchers and practitioners explain what an agent is expected to do, why its behaviour is acceptable within a defined scope, what evidence supports the claims, and what failures or uncertainties remain.
+
+## Mission
+
+To build an open, reusable, evidence-based knowledge resource for the assurance of LLM-based agents.
+
+## Objectives
+
+- Collect structured assurance cases for LLM-based agents.
+- Organise claims, arguments, assumptions, evidence, and defeaters.
+- Document agent failures, their causes, impacts, detection, and recovery.
+- Connect evaluation results with assurance arguments.
+- Encourage reproducible experiments and transparent evidence reporting.
+- Support research, engineering, governance, and responsible deployment.
+
+## Evaluation and Assurance
+
+Evaluation and assurance are related, but they answer different questions.
+
+| Concept | Core question | Purpose |
+|---|---|---|
+| Evaluation | How well does the agent perform? | Measure behaviour against defined tasks, criteria, and metrics. |
+| Assurance | Why should we trust the agent within a defined scope? | Build a reasoned argument supported by relevant evidence, assumptions, and limitations. |
+
+Evaluation results may provide evidence for an assurance case. They do not automatically establish assurance. An assurance case also examines context, argument quality, evidence limitations, counter-evidence, and conditions that could undermine a claim.
+
+## What Is an Assurance Case?
+
+An assurance case is a structured argument that a system satisfies specified claims within a defined context and scope. It connects:
+
+- Claims: what needs to be demonstrated.
+- Arguments: why the evidence supports the claims.
+- Evidence: test results, execution traces, analyses, reviews, and other supporting material.
+- Context and assumptions: the conditions under which the argument applies.
+- Defeaters: challenges, counter-evidence, or conditions that weaken the argument.
+
+This project recommends Goal Structuring Notation (GSN) as a common way to organise assurance arguments. Contributions using other explicit argumentation methods are also welcome.
+
+## Scope
+
+The library covers assurance topics relevant to LLM-based agents, including:
+
+| Area | Example concerns |
+|---|---|
+| Safety | Unsafe actions, harmful outputs, operational boundaries |
+| Reliability | Task completion, consistency, robustness, repeatability |
+| Behavioural assurance | Instruction adherence, goal consistency, constraint compliance |
+| Tool use | Tool selection, invocation correctness, permission boundaries |
+| Security | Prompt injection, data exposure, unauthorised actions |
+| Memory | Memory integrity, retrieval errors, persistence, forgetting |
+| Multi-agent systems | Coordination, communication, delegation, emergent behaviour |
+| Human oversight | Escalation, intervention, approval, auditability |
+| Failure management | Detection, attribution, mitigation, recovery |
+
+The scope is expected to evolve as the community contributes new cases and evidence.
+
+## How to Use This Library
+
+### Researchers
+
+- Explore existing assurance arguments and evidence structures.
+- Compare assurance approaches across agent architectures and application domains.
+- Identify open research questions, evidence gaps, and recurring failure patterns.
+- Contribute reproducible findings and documented limitations.
+
+### Developers and Engineering Teams
+
+- Use the templates to document assurance claims for an agent.
+- Identify assumptions, dependencies, and operational constraints.
+- Link test results and execution traces to specific claims.
+- Record failure scenarios, mitigations, and residual risks.
+
+### AI Safety and Governance Practitioners
+
+- Review how claims are supported by evidence.
+- Examine known limitations and defeaters.
+- Use the cases as reference material when developing assurance processes.
+
+### Contributors
+
+1. Read the contribution guidance in `CONTRIBUTING.md`.
+2. Select the relevant category under `02_Assurance_Cases/` or `03_Failure_Cases/`.
+3. Start from a template in `05_Templates/`.
+4. Include supporting evidence and references.
+5. Submit a GitHub Issue or Pull Request for review.
+
+## Assurance Case Structure
+
+A typical case follows the GSN concepts below:
+
+| Element | Meaning |
+|---|---|
+| Goal (G) | The claim to be supported. |
+| Strategy (S) | The reasoning approach used to decompose or support a goal. |
+| Context (C) | System, operational, and scope information. |
+| Assumption (A) | A condition accepted for the argument. |
+| Justification (J) | The rationale for an argument strategy or assumption. |
+| Solution (Sn) | Evidence supporting a claim. |
+| Defeater (D) | A challenge or condition that might undermine the argument. |
+
+A strong case distinguishes claims from evidence. It records uncertainty, counter-evidence, and limitations rather than presenting unsupported claims as established facts.
+
+## Example: Tool-Using Agent
+
+**Top-level claim:** The agent uses external tools within its defined permissions and operational constraints.
+
+Possible supporting subclaims:
+
+- The agent selects an appropriate tool for the task.
+- The agent constructs valid tool inputs.
+- The agent respects tool permissions and data boundaries.
+- The agent detects tool errors and handles them appropriately.
+- The agent escalates or stops when safe execution is not possible.
+
+Possible evidence includes tool execution traces, permission tests, adversarial test results, failure reports, and reproducibility records. The case should also record conditions that could defeat the argument, such as tool updates, permission changes, or untested input classes.
+
+## Evidence Principles
+
+Evidence is central to this library. Contributors should provide, where relevant:
+
+- Original execution traces and logs.
+- Reproducible test procedures and datasets.
+- Evaluation rubrics, metrics, and thresholds.
+- Model, framework, prompt, and tool versions.
+- Experimental results and statistical information.
+- Failure reports and recovery outcomes.
+- Independent reviews or replication results.
+
+Every item should identify its source and limitations. Distinguish observed results from assumptions, expert judgement, and hypotheses. Do not publish credentials, private user data, or confidential information.
+
+## Failure Cases
+
+The library welcomes documented failures, including:
+
+- Planning and task decomposition failures.
+- Reasoning and instruction-following failures.
+- Tool selection and tool execution failures.
+- Memory and retrieval failures.
+- Unsafe or unauthorised actions.
+- Failure detection and attribution failures.
+- Mitigation and recovery failures.
+
+A useful failure report describes the context, expected behaviour, observed behaviour, impact, evidence, known or suspected cause, detection method, recovery result, and unresolved uncertainty.
+
 ## Repository Structure
 
 ```text
